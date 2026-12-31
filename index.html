@@ -6,80 +6,310 @@
   <meta name="description" content="Noura Aljuaid – Software Engineering student at Al Yamamah University, focused on AI and cloud.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>Noura Aljuaid | Software Engineering Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --navy: #1E3A5F;
+      --navy-dark: #132840;
+      --teal: #14B8A6;
+      --teal-dark: #0F766E;
+      --bg: #F6F8FB;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #5B6575;
+      --line: #E3E8EF;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, sans-serif; line-height: 1.6; color: #222; background: #F4F6F9; }
-    header { background: #1E3A5F; color: #fff; padding: 60px 20px; text-align: center; }
-    header h1 { font-size: 2.2rem; }
-    header p { margin-top: 10px; opacity: 0.9; }
-    nav { background: #fff; text-align: center; padding: 12px; position: sticky; top: 0; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
-    nav a { margin: 0 12px; color: #1E3A5F; text-decoration: none; font-weight: bold; }
-    a { color: #0F766E; }
-    section { max-width: 800px; margin: 40px auto; padding: 0 20px; }
-    h2 { color: #1E3A5F; margin-bottom: 12px; }
-    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
-    .skills span { background: #E2E8F0; padding: 6px 14px; border-radius: 20px; }
-    .card { background: #fff; padding: 20px; border-radius: 10px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
-    .card a { color: #1E3A5F; }
-    footer { text-align: center; padding: 30px; color: #777; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav { position: sticky; top: 0; z-index: 10; background: rgba(246,248,251,0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-weight: 800; font-size: 20px; color: var(--navy); }
+    .logo span { color: var(--teal); }
+    nav ul { display: flex; gap: 28px; list-style: none; }
+    nav ul a { font-weight: 600; font-size: 15px; color: var(--muted); transition: color .2s; }
+    nav ul a:hover { color: var(--navy); }
+
+    /* Hero */
+    .hero { padding: 96px 0 88px; position: relative; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; width: 520px; height: 520px; right: -140px; top: -120px; background: radial-gradient(circle, rgba(20,184,166,0.18), transparent 65%); }
+    .hero::after { content: ""; position: absolute; width: 420px; height: 420px; left: -160px; bottom: -200px; background: radial-gradient(circle, rgba(30,58,95,0.06), transparent 65%); }
+    .hero .wrap { position: relative; z-index: 1; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; background: #E6F7F4; color: var(--teal-dark); font-weight: 600; font-size: 14px; padding: 7px 14px; border-radius: 999px; margin-bottom: 24px; }
+    .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px rgba(20,184,166,0.2); }
+    .hero h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1.08; font-weight: 800; color: var(--navy-dark); letter-spacing: -1.5px; }
+    .hero h1 span { color: var(--teal); }
+    .hero p.lead { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 620px; margin: 22px 0 34px; }
+    .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 13px 26px; border-radius: 10px; font-weight: 700; font-size: 15px; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn-primary { background: var(--navy); color: #fff; box-shadow: 0 8px 20px rgba(30,58,95,0.25); }
+    .btn-primary:hover { transform: translateY(-2px); background: var(--navy-dark); }
+    .btn-ghost { border: 2px solid var(--line); color: var(--navy); background: #fff; }
+    .btn-ghost:hover { border-color: var(--teal); transform: translateY(-2px); }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .label { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--teal-dark); margin-bottom: 8px; }
+    h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 800; color: var(--navy-dark); letter-spacing: -0.5px; margin-bottom: 32px; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: start; }
+    .about-grid p { font-size: 17px; color: var(--muted); margin-bottom: 16px; }
+    .facts { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .fact { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .fact:last-child { border-bottom: none; }
+    .fact .ic { width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; background: #EEF3F9; display: grid; place-items: center; font-size: 19px; }
+    .fact small { display: block; color: var(--muted); font-size: 13px; }
+    .fact strong { font-size: 15px; color: var(--navy-dark); }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .skill-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; transition: transform .2s, box-shadow .2s; }
+    .skill-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(30,58,95,0.08); }
+    .skill-card h3 { font-size: 16px; color: var(--navy); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { background: #EEF3F9; color: var(--navy); padding: 5px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 600; }
+    .tag.learning { background: #E6F7F4; color: var(--teal-dark); }
+
+    /* Projects */
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+    .project { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; }
+    .project:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(30,58,95,0.12); }
+    .thumb { height: 180px; display: grid; place-items: center; overflow: hidden; }
+    .thumb img.cover { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .thumb.pm { background: linear-gradient(135deg, #1E3A5F, #2C5282); }
+    .thumb.pm img { width: 110px; height: 110px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .thumb.grad { background: linear-gradient(135deg, #0F766E, #14B8A6); }
+    .project .body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+    .project h3 { font-size: 19px; color: var(--navy-dark); margin-bottom: 4px; }
+    .project .type { font-size: 13px; color: var(--teal-dark); font-weight: 700; margin-bottom: 10px; }
+    .project p { color: var(--muted); font-size: 15px; margin-bottom: 16px; flex: 1; }
+    .project .tags { margin-bottom: 16px; }
+    .links { display: flex; gap: 18px; }
+    .links a { font-weight: 700; font-size: 14px; color: var(--navy); border-bottom: 2px solid var(--teal); padding-bottom: 1px; }
+    .links a:hover { color: var(--teal-dark); }
+    .soon { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    /* Journey */
+    .timeline { position: relative; padding-left: 30px; }
+    .timeline::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+    .step { position: relative; margin-bottom: 28px; }
+    .step::before { content: ""; position: absolute; left: -28px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--teal); }
+    .step.done::before { background: var(--teal); }
+    .step small { color: var(--teal-dark); font-weight: 700; font-size: 13px; }
+    .step h3 { font-size: 17px; color: var(--navy-dark); }
+    .step p { color: var(--muted); font-size: 15px; }
+
+    /* Contact */
+    .contact { background: linear-gradient(135deg, var(--navy-dark), var(--navy)); color: #fff; border-radius: 24px; padding: 56px 40px; text-align: center; position: relative; overflow: hidden; }
+    .contact::after { content: ""; position: absolute; width: 300px; height: 300px; right: -80px; bottom: -120px; background: radial-gradient(circle, rgba(20,184,166,0.35), transparent 65%); }
+    .contact h2 { color: #fff; margin-bottom: 12px; }
+    .contact p { color: #C9D6E6; font-size: 17px; max-width: 520px; margin: 0 auto 28px; }
+    .contact .btn-primary { background: var(--teal); box-shadow: 0 8px 22px rgba(20,184,166,0.35); position: relative; z-index: 1; }
+    .contact .btn-primary:hover { background: #0FA392; }
+    .contact .btn-ghost { background: transparent; border-color: rgba(255,255,255,0.3); color: #fff; position: relative; z-index: 1; }
+    .contact .btns { justify-content: center; }
+
+    footer { text-align: center; color: var(--muted); font-size: 14px; padding: 36px 0 44px; }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    @media (max-width: 760px) {
+      nav ul { gap: 16px; }
+      nav ul li:nth-child(4) { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .hero { padding: 64px 0 56px; }
+      section { padding: 56px 0; }
+      .contact { padding: 44px 24px; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Noura Aljuaid</h1>
-    <p>Software Engineering Student | AI &amp; Cloud</p>
-  </header>
 
   <nav>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
+    <div class="wrap">
+      <a href="#" class="logo">Noura<span>.</span></a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
   </nav>
 
+  <header class="hero">
+    <div class="wrap">
+      <div class="badge"><span class="dot"></span>Open to co-op opportunities · August 2027</div>
+      <h1>Hi, I'm Noura.<br>I build software with <span>AI &amp; cloud</span> in mind.</h1>
+      <p class="lead">Final-year Software Engineering student at Al Yamamah University in Riyadh. I enjoy turning ideas into clean, usable applications, and I'm growing my skills in AI engineering and AWS.</p>
+      <div class="btns">
+        <a href="#projects" class="btn btn-primary">View my projects</a>
+        <a href="mailto:noura.j.aljuaid@gmail.com" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+  </header>
+
   <section id="about">
-    <h2>About</h2>
-    <p>I'm a final-year Software Engineering student at Al Yamamah University, graduating in Summer 2027. My strongest area is databases and SQL, and I enjoy building clean, usable interfaces. I'm working toward becoming an AI Engineer with strong cloud skills, and I'm looking for a co-op starting August 2027 in AI, software, or cloud.</p>
+    <div class="wrap reveal">
+      <div class="label">About me</div>
+      <h2>A little about me</h2>
+      <div class="about-grid">
+        <div>
+          <p>I'm a Software Engineering student graduating in Summer 2027. My strongest area is databases and SQL, and I care about building interfaces that are simple and pleasant to use.</p>
+          <p>Right now I'm working toward becoming an AI Engineer with strong cloud skills: learning Python, building with AI APIs, and preparing for AWS certifications. I'm looking for a co-op where I can learn from a real team and contribute to real products.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="ic">🎓</div><div><small>University</small><strong>Al Yamamah University</strong></div></div>
+          <div class="fact"><div class="ic">💻</div><div><small>Major</small><strong>Software Engineering</strong></div></div>
+          <div class="fact"><div class="ic">📅</div><div><small>Graduation</small><strong>Summer 2027</strong></div></div>
+          <div class="fact"><div class="ic">📍</div><div><small>Location</small><strong>Riyadh, Saudi Arabia</strong></div></div>
+          <div class="fact"><div class="ic">🌐</div><div><small>Languages</small><strong>Arabic (native) · English (fluent)</strong></div></div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="skills">
-    <h2>Skills</h2>
-    <div class="skills">
-      <span>Java</span>
-      <span>JavaFX</span>
-      <span>HTML</span>
-      <span>CSS</span>
-      <span>JavaScript</span>
-      <span>MySQL</span>
-      <span>Python (learning)</span>
-      <span>Git and GitHub</span>
-      <span>AWS (learning)</span>
+    <div class="wrap reveal">
+      <div class="label">Skills</div>
+      <h2>What I work with</h2>
+      <div class="skills">
+        <div class="skill-card">
+          <h3>☕ Programming</h3>
+          <div class="tags"><span class="tag">Java</span><span class="tag">JavaFX</span><span class="tag">JavaScript</span><span class="tag learning">Python (learning)</span></div>
+        </div>
+        <div class="skill-card">
+          <h3>🎨 Web</h3>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive design</span></div>
+        </div>
+        <div class="skill-card">
+          <h3>🗄️ Data</h3>
+          <div class="tags"><span class="tag">MySQL</span><span class="tag">SQL</span><span class="tag">Database design</span></div>
+        </div>
+        <div class="skill-card">
+          <h3>☁️ Cloud &amp; Tools</h3>
+          <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag learning">AWS (learning)</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="projects">
-    <h2>Projects</h2>
-    <div class="card">
-      <h3>Password Manager (JavaFX)</h3>
-      <p>A desktop app for saving website logins, built with Java and JavaFX. It uses a separate model class, input validation, and lets users add, delete, and clear entries.</p>
+    <div class="wrap reveal">
+      <div class="label">Projects</div>
+      <h2>Things I've built</h2>
+      <div class="projects">
+
+        <article class="project">
+          <div class="thumb pm"><img src="images/password-manager.png" alt="Password Manager app icon"></div>
+          <div class="body">
+            <h3>Password Manager</h3>
+            <div class="type">Desktop app</div>
+            <p>A desktop app for saving website logins. It uses a separate model class, validates user input, and lets users add, delete, and clear entries.</p>
+            <div class="tags"><span class="tag">Java</span><span class="tag">JavaFX</span><span class="tag">OOP</span></div>
+            <div class="links"><span class="soon">Code coming soon</span></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="thumb"><img class="cover" src="images/oniversity.jpg" alt="Oniversity website homepage"></div>
+          <div class="body">
+            <h3>Oniversity</h3>
+            <div class="type">Group project · Website</div>
+            <p>A multi-page online learning website with a course catalogue, team profile pages, and a contact page.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+            <div class="links">
+              <a href="https://nourajamil.github.io/web-design-projects/">Live site</a>
+              <a href="https://github.com/NouraJamil/web-design-projects">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="thumb grad">
+            <svg width="150" height="110" viewBox="0 0 150 110" fill="none" aria-label="Drone illustration">
+              <rect x="55" y="42" width="40" height="18" rx="8" fill="#fff"/>
+              <circle cx="75" cy="51" r="4" fill="#0F766E"/>
+              <path d="M55 48 L28 34 M95 48 L122 34 M55 54 L28 68 M95 54 L122 68" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="28" cy="32" rx="18" ry="4" fill="#fff" opacity=".85"/>
+              <ellipse cx="122" cy="32" rx="18" ry="4" fill="#fff" opacity=".85"/>
+              <ellipse cx="28" cy="70" rx="18" ry="4" fill="#fff" opacity=".85"/>
+              <ellipse cx="122" cy="70" rx="18" ry="4" fill="#fff" opacity=".85"/>
+              <path d="M66 62 L58 100 M84 62 L92 100" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" opacity=".7"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Graduation Project</h3>
+            <div class="type">In progress</div>
+            <p>A system that uses drone imagery and AI analytics to support regulatory monitoring in Saudi Arabia.</p>
+            <div class="tags"><span class="tag">AI</span><span class="tag">Computer vision</span><span class="tag">Drones</span></div>
+            <div class="links"><span class="soon">More details soon</span></div>
+          </div>
+        </article>
+
+      </div>
     </div>
-    <div class="card">
-      <h3>Oniversity – Education Website (group project)</h3>
-      <p>A multi-page online learning website built with HTML, CSS, and JavaScript for a web design course.</p>
-      <p><a href="https://nourajamil.github.io/web-design-projects/">View live site</a> · <a href="https://github.com/NouraJamil/web-design-projects">Code</a></p>
-    </div>
-    <div class="card">
-      <h3>Graduation Project (in progress)</h3>
-      <p>A system that uses drone imagery and AI analytics to support regulatory monitoring in Saudi Arabia.</p>
+  </section>
+
+  <section id="journey">
+    <div class="wrap reveal">
+      <div class="label">Journey</div>
+      <h2>Where I'm heading</h2>
+      <div class="timeline">
+        <div class="step done">
+          <small>Now</small>
+          <h3>Final year of Software Engineering</h3>
+          <p>Working on my graduation project and building my portfolio.</p>
+        </div>
+        <div class="step">
+          <small>2027</small>
+          <h3>AWS certifications</h3>
+          <p>Preparing for AWS Certified AI Practitioner and AWS Certified Developer – Associate.</p>
+        </div>
+        <div class="step">
+          <small>August 2027</small>
+          <h3>Co-op</h3>
+          <p>Looking for a co-op in AI, software engineering, or cloud.</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="contact">
-    <h2>Contact</h2>
-    <p>Email: <a href="mailto:noura.j.aljuaid@gmail.com">noura.j.aljuaid@gmail.com</a></p>
-    <p><a href="https://github.com/NouraJamil">GitHub</a></p>
+    <div class="wrap reveal">
+      <div class="contact">
+        <h2>Let's work together</h2>
+        <p>I'm looking for a co-op starting August 2027. If you have an opportunity or just want to connect, I'd love to hear from you.</p>
+        <div class="btns">
+          <a href="mailto:noura.j.aljuaid@gmail.com" class="btn btn-primary">noura.j.aljuaid@gmail.com</a>
+          <a href="https://github.com/NouraJamil" class="btn btn-ghost">GitHub</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <footer>&copy; 2026 Noura Aljuaid</footer>
+
+  <script>
+    const items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      items.forEach(el => io.observe(el));
+    } else {
+      items.forEach(el => el.classList.add('show'));
+    }
+  </script>
 </body>
 </html>
